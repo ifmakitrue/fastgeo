@@ -18,9 +18,3 @@ class AddressUpdate(SQLModel):
     name: str | None = None
     latitude: float | None = None
     longitude: float | None = None
-
-
-class NearbyAddressSearch(SQLModel):
-    latitude: float
-    longitude: float
-    radius_km: float = 5.0

@@ -7,7 +7,6 @@ from app.routers.address.schema import (
     AddressCreate,
     AddressRead,
     AddressUpdate,
-    NearbyAddressSearch,
 )
 from app.utils.location import get_addresses_within_range
 
@@ -73,10 +72,6 @@ def get_nearby_addresses(
     long: float = Query(...),
     radius_km: float = Query(5.0),
 ):
-    '''
-        Current logic only applies on smaller datasets.
-        Postgis is more recommended on larger datasets.
-    '''
     db_addresses = session.query(Address).all()
 
     nearby = get_addresses_within_range(
